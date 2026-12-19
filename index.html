@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Calculadora de sub-redes IPv4 com binário, divisão de rede, VLSM e modo treino para CCNA.">
+  <script src="js/tema.js"></script>
+  <title>Calculadora de Sub-rede IPv4 | CCNA</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <div class="cabecalho">
+    <header class="topo">
+      <div class="conteudo topo-linha">
+        <div class="topo-titulo">
+          <h1 data-i18n="topo.titulo">Calculadora de Sub-rede IPv4</h1>
+          <p class="subtitulo" data-i18n="topo.subtitulo">Ferramenta de estudo para CCNA: cálculo, binário, divisão, VLSM e treino.</p>
+        </div>
+        <div class="topo-acoes">
+          <div class="seletor-idioma">
+            <button type="button" id="bt-idioma" class="bt-topo-acao bt-idioma" aria-haspopup="listbox" aria-expanded="false"
+                    aria-controls="menu-idioma" data-i18n-attr="aria-label:idioma.selecionar;title:idioma.selecionar"></button>
+            <ul id="menu-idioma" class="menu-idioma" role="listbox" hidden data-i18n-attr="aria-label:idioma.selecionar"></ul>
+          </div>
+          <button type="button" id="bt-tema" class="bt-topo-acao bt-tema" aria-pressed="false" aria-label="Alternar modo escuro" title="Alternar modo claro/escuro">🌙</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="abas" aria-label="Seções" data-i18n-attr="aria-label:abas.aria">
+      <div class="conteudo">
+        <div class="abas-lista" role="tablist">
+          <button role="tab" id="aba-calcular" aria-controls="painel-calcular" aria-selected="true" data-aba="calcular" data-i18n="abas.calcular">Calcular</button>
+          <button role="tab" id="aba-dividir" aria-controls="painel-dividir" aria-selected="false" data-aba="dividir" tabindex="-1" data-i18n="abas.dividir">Dividir rede</button>
+          <button role="tab" id="aba-vlsm" aria-controls="painel-vlsm" aria-selected="false" data-aba="vlsm" tabindex="-1" data-i18n="abas.vlsm">VLSM</button>
+          <button role="tab" id="aba-treino" aria-controls="painel-treino" aria-selected="false" data-aba="treino" tabindex="-1" data-i18n="abas.treino">Treino</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <main class="conteudo">
+    <!-- 1 e 2: Cálculo + visão binária -->
+    <section id="painel-calcular" role="tabpanel" aria-labelledby="aba-calcular">
+      <form id="form-calcular" class="cartao" novalidate>
+        <h2 data-i18n="calc.titulo">Cálculo de sub-rede</h2>
+        <label for="entrada-calcular" data-i18n="calc.label">IP com máscara</label>
+        <div class="linha-campo">
+          <input id="entrada-calcular" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+                 value="192.168.10.50/26" placeholder="192.168.10.50/26 ou 192.168.10.50 255.255.255.192"
+                 data-i18n-attr="placeholder:calc.placeholder">
+          <button type="submit" class="botao" data-i18n="calc.botao">Calcular</button>
+        </div>
+        <p class="ajuda" data-i18n-html="calc.ajuda">Aceita CIDR (<code>/26</code>) ou máscara decimal (<code>255.255.255.192</code>).</p>
+        <div class="exemplos" role="group" aria-label="Exemplos" data-i18n-attr="aria-label:calc.exemplos">
+          <button type="button" class="chip" data-exemplo="192.168.10.50/26">192.168.10.50/26</button>
+          <button type="button" class="chip" data-exemplo="172.16.45.200 255.255.240.0">172.16.45.200 255.255.240.0</button>
+          <button type="button" class="chip" data-exemplo="10.1.2.3/8">10.1.2.3/8</button>
+          <button type="button" class="chip" data-exemplo="192.168.1.5/30">192.168.1.5/30</button>
+        </div>
+        <div class="erro" id="erro-calcular" role="alert" hidden></div>
+      </form>
+
+      <div id="resultado-calcular" hidden>
+        <div class="cartao">
+          <h3 data-i18n="calc.resultado">Resultado</h3>
+          <dl class="grade-resultado" id="grade-calcular"></dl>
+        </div>
+        <div class="cartao">
+          <h3 data-i18n="calc.binario">Visão em binário</h3>
+          <p class="legenda">
+            <span class="bin-rede" data-i18n="calc.legendaRede">Parte de rede</span>
+            <span class="bin-host" data-i18n="calc.legendaHost">Parte de host</span>
+          </p>
+          <div class="tabela-rolavel"><table class="tabela-binario" id="tabela-binario"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3: Divisão de rede -->
+    <section id="painel-dividir" role="tabpanel" aria-labelledby="aba-dividir" hidden>
+      <form id="form-dividir" class="cartao" novalidate>
+        <h2 data-i18n="div.titulo">Dividir rede em sub-redes iguais</h2>
+        <div class="linhas-2">
+          <div>
+            <label for="entrada-rede-dividir" data-i18n="div.rede">Rede</label>
+            <input id="entrada-rede-dividir" type="text" autocomplete="off" spellcheck="false" value="192.168.10.0/24" placeholder="192.168.10.0/24">
+          </div>
+          <div>
+            <label for="entrada-quantidade" data-i18n="div.quantidade">Quantidade de sub-redes</label>
+            <input id="entrada-quantidade" type="number" min="2" max="4096" inputmode="numeric" value="4">
+          </div>
+        </div>
+        <button type="submit" class="botao" data-i18n="div.botao">Dividir</button>
+        <div class="erro" id="erro-dividir" role="alert" hidden></div>
+      </form>
+      <div id="resultado-dividir" class="cartao" hidden></div>
+    </section>
+
+    <!-- 4: VLSM -->
+    <section id="painel-vlsm" role="tabpanel" aria-labelledby="aba-vlsm" hidden>
+      <form id="form-vlsm" class="cartao" novalidate>
+        <h2 data-i18n="vlsm.titulo">VLSM: máscaras de tamanho variável</h2>
+        <label for="entrada-rede-vlsm" data-i18n="vlsm.rede">Rede disponível</label>
+        <input id="entrada-rede-vlsm" type="text" autocomplete="off" spellcheck="false" value="192.168.10.0/24" placeholder="192.168.10.0/24">
+
+        <fieldset class="setores">
+          <legend data-i18n="vlsm.setores">Setores e quantidade de hosts</legend>
+          <div id="lista-setores"></div>
+          <button type="button" class="botao secundario" id="botao-add-setor" data-i18n="vlsm.adicionar">+ Adicionar setor</button>
+        </fieldset>
+
+        <button type="submit" class="botao" data-i18n="vlsm.botao">Calcular VLSM</button>
+        <div class="erro" id="erro-vlsm" role="alert" hidden></div>
+      </form>
+      <div id="resultado-vlsm" class="cartao" hidden></div>
+    </section>
+
+    <!-- 5: Treino -->
+    <section id="painel-treino" role="tabpanel" aria-labelledby="aba-treino" hidden>
+      <form id="form-treino" class="cartao" novalidate>
+        <h2 data-i18n="treino.titulo">Modo treino</h2>
+        <p class="placar" id="placar-treino" aria-live="polite"></p>
+        <p class="questao"><span data-i18n="treino.calcule">Calcule para:</span> <strong id="questao-treino"></strong></p>
+        <div class="linhas-3">
+          <div>
+            <label for="resp-rede" data-i18n="res.rede">Endereço de rede</label>
+            <input id="resp-rede" type="text" autocomplete="off" spellcheck="false" placeholder="0.0.0.0">
+          </div>
+          <div>
+            <label for="resp-broadcast" data-i18n="res.broadcast">Broadcast</label>
+            <input id="resp-broadcast" type="text" autocomplete="off" spellcheck="false" placeholder="0.0.0.0">
+          </div>
+          <div>
+            <label for="resp-hosts" data-i18n="res.hosts">Hosts válidos</label>
+            <input id="resp-hosts" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+          </div>
+        </div>
+        <div class="acoes">
+          <button type="submit" class="botao" id="botao-corrigir" data-i18n="treino.corrigir">Corrigir</button>
+          <button type="button" class="botao secundario" id="botao-nova" data-i18n="treino.nova">Nova questão</button>
+        </div>
+        <div class="erro" id="erro-treino" role="alert" hidden></div>
+      </form>
+      <div id="resultado-treino" class="cartao" hidden aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <span>© 2026 Fernando Cruz<span class="rodape-direitos" data-i18n="rodape.direitos"> · Todos os direitos reservados</span></span>
+    <button type="button" popovertarget="contatos" data-i18n="rodape.contato">Contato</button>
+  </footer>
+  <div id="contatos" class="contatos" popover aria-labelledby="contatos-titulo">
+    <div class="contatos-cab"><div><b id="contatos-titulo">Fernando Cruz</b><small data-i18n="contatos.dev">Desenvolvedor do sistema</small></div>
+      <button type="button" popovertarget="contatos" popovertargetaction="hide" aria-label="Fechar" data-i18n-attr="aria-label:contatos.fechar">✕</button></div>
+    <ul>
+      <li><span>WhatsApp</span><a href="https://wa.me/5531999791000" target="_blank" rel="noopener noreferrer">(31) 9 9979-1000</a></li>
+      <li><span>E-mail</span><a href="mailto:fernandocruzreis@gmail.com">fernandocruzreis@gmail.com</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/nanndocruz" target="_blank" rel="noopener noreferrer">linkedin.com/in/nanndocruz</a></li>
+      <li><span>GitHub</span><a href="https://github.com/Dimueno" target="_blank" rel="noopener noreferrer">github.com/Dimueno</a></li>
+    </ul>
+  </div>
+  <button type="button" id="bt-topo" class="bt-topo" hidden aria-label="Voltar ao início da página" title="Voltar ao início"
+          data-i18n-attr="aria-label:topo.voltar;title:topo.voltarTitulo">↑</button>
+
+  <script type="module" src="js/principal.js"></script>
+</body>
+</html>

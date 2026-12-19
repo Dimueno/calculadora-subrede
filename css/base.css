@@ -1,0 +1,79 @@
+/* Variáveis, reset e tipografia */
+:root {
+  --cor-fundo: #f4f6fa;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1b2433;
+  --cor-texto-suave: #5b6679;
+  --cor-borda: #d9dfea;
+  --cor-primaria: #0b5fd6;
+  --cor-primaria-escura: #0847a1;
+  --cor-rede: #0b5fd6;
+  --cor-rede-fundo: #e3eeff;
+  --cor-host: #b45309;
+  --cor-host-fundo: #fff0dc;
+  --cor-ok: #17803d;
+  --cor-ok-fundo: #e2f6e9;
+  --cor-erro: #b42318;
+  --cor-erro-fundo: #fdecea;
+  --raio: 10px;
+  --sombra: 0 1px 3px rgba(20, 30, 50, 0.08);
+  --fonte: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Yu Gothic UI", "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "Noto Sans CJK JP", sans-serif;
+  --fonte-mono: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+}
+
+/* Modo escuro: data-tema é definido por js/tema.js (preferência salva ou do sistema) */
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --cor-fundo: #0f1522;
+  --cor-superficie: #182033;
+  --cor-texto: #e8edf7;
+  --cor-texto-suave: #9aa6bd;
+  --cor-borda: #2b3650;
+  --cor-primaria: #5b9bff;
+  --cor-primaria-escura: #82b4ff;
+  --cor-rede: #7db2ff;
+  --cor-rede-fundo: #1b3358;
+  --cor-host: #ffb35c;
+  --cor-host-fundo: #45310f;
+  --cor-ok: #5fd68a;
+  --cor-ok-fundo: #123320;
+  --cor-erro: #ff8f85;
+  --cor-erro-fundo: #3d1814;
+  --sombra: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5rem; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.05rem; }
+
+p { margin: 0 0 0.75rem; }
+
+code {
+  font-family: var(--fonte-mono);
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: 4px;
+  padding: 0 0.3em;
+  font-size: 0.9em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+[hidden] { display: none !important; }

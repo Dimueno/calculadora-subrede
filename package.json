@@ -1,0 +1,11 @@
+{
+  "name": "calculadora-subrede",
+  "version": "1.0.0",
+  "description": "Calculadora de sub-redes IPv4 para estudo de CCNA (HTML, CSS e JavaScript puro).",
+  "type": "module",
+  "scripts": {
+    "start": "node servidor.js",
+    "test": "node testes/executar.js"
+  },
+  "license": "MIT"
+}

@@ -17,7 +17,7 @@
   --cor-erro-fundo: #fdecea;
   --raio: 10px;
   --sombra: 0 1px 3px rgba(20, 30, 50, 0.08);
-  --fonte: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Yu Gothic UI", "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "Noto Sans CJK JP", sans-serif;
+  --fonte: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Yu Gothic UI", "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "Noto Sans CJK JP", "Nirmala UI", "Mangal", "Noto Sans Devanagari", sans-serif;
   --fonte-mono: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
 }
 

@@ -6,11 +6,12 @@ import fr from '../js/i18n/idiomas/fr.js';
 import de from '../js/i18n/idiomas/de.js';
 import ja from '../js/i18n/idiomas/ja.js';
 import zh from '../js/i18n/idiomas/zh.js';
+import hi from '../js/i18n/idiomas/hi.js';
 import { formatar, mensagemPt, ErroCalculo } from '../js/nucleo/erros.js';
 import { calcularSubrede } from '../js/nucleo/subrede.js';
 import { gerarExplicacao } from '../js/nucleo/treino.js';
 
-const idiomas = { en, es, fr, de, ja, zh };
+const idiomas = { en, es, fr, de, ja, zh, hi };
 const variaveis = (texto) => [...texto.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 const chavesMestre = Object.keys(ptBR);
 

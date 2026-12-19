@@ -289,3 +289,17 @@ tbody tr:nth-child(even) { background: var(--cor-fundo); }
 .opcao-idioma:hover, .opcao-idioma:focus-visible { background: var(--cor-rede-fundo); }
 .opcao-idioma[aria-selected="true"] { color: var(--cor-primaria); }
 .opcao-idioma[aria-selected="true"] .nome-idioma { color: var(--cor-primaria); }
+
+/* Aviso mostrado quando o JavaScript não inicia (ex.: index.html aberto via file://) */
+.aviso-js {
+  position: relative;
+  z-index: 50;
+  padding: 0.8rem 1rem;
+  background: #fff4d6;
+  color: #5c3d00;
+  border-bottom: 3px solid #c8791a;
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.aviso-js a { color: #0847a1; }

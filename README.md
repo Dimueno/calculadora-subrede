@@ -31,7 +31,7 @@ HTML, CSS e JavaScript puro, **sem backend e sem dependências**. Roda direto no
 | **VLSM** | Informe a rede e os setores com a quantidade de hosts (ex.: Vendas 50, RH 20, TI 10). Aloca da maior para a menor, com máscara, faixa e sobra de cada uma. |
 | **Treino** | Sorteia um IP com máscara; você responde rede, broadcast e hosts. O sistema corrige e explica o passo a passo. |
 
-Também tem: **7 idiomas** (seletor no cabeçalho com bandeira e sigla), **cabeçalho e rodapé fixos**, **modo claro/escuro** (botão no cabeçalho; lembra a escolha e, na primeira visita, segue o sistema), botão de **voltar ao topo** nas páginas longas e contato do desenvolvedor no rodapé.
+Também tem: **8 idiomas** (seletor no cabeçalho com bandeira e sigla), **cabeçalho e rodapé fixos**, **modo claro/escuro** (botão no cabeçalho; lembra a escolha e, na primeira visita, segue o sistema), botão de **voltar ao topo** nas páginas longas e contato do desenvolvedor no rodapé.
 
 Casos especiais tratados: `/31` (ponto a ponto, RFC 3021), `/32` (host único), `/0`, máscaras não contíguas (`255.0.255.0`), IP com zero à esquerda, rede pequena demais para a divisão ou para o VLSM. Os erros aparecem com mensagens claras, no idioma escolhido.
 
@@ -84,7 +84,7 @@ Os testes cobrem validação de IP e máscara, conversões, cálculo de sub-rede
 
 ## Idiomas
 
-O botão ao lado do modo escuro mostra a bandeira e a sigla do país (por exemplo, bandeira do Brasil / BR) e abre a lista: **English (US)**, **Português (BR)**, **Español (ES)**, **Français (FR)**, **Deutsch (DE)**, **日本語 (JP)** e **中文 (CN)**.
+O botão ao lado do modo escuro mostra a bandeira e a sigla do país (por exemplo, bandeira do Brasil / BR) e abre a lista: **English (US)**, **Português (BR)**, **Español (ES)**, **Français (FR)**, **Deutsch (DE)**, **日本語 (JP)**, **中文 (CN)** e **हिन्दी (IN)**.
 
 - Tudo é traduzido: interface, mensagens de erro, tipos de endereço e o passo a passo do modo treino.
 - Na primeira visita usa o idioma do navegador (padrão: português); depois lembra a escolha.
@@ -107,7 +107,7 @@ calculadora-subrede/
 │   │   ├── vlsm.js          # alocação VLSM
 │   │   ├── treino.js        # sorteio, correção e explicação
 │   │   └── erros.js         # erros com chave traduzível
-│   ├── i18n/                # idiomas (en, pt-BR, es, fr, de, ja, zh) e bandeiras
+│   ├── i18n/                # idiomas (en, pt-BR, es, fr, de, ja, zh, hi) e bandeiras
 │   ├── interface/           # tudo que mexe no DOM
 │   └── principal.js         # ponto de entrada
 ├── testes/                  # testes unitários (Node, sem dependências)

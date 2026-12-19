@@ -31,7 +31,7 @@ Plain HTML, CSS and JavaScript, **no backend and no dependencies**. It runs stra
 | **VLSM** | Enter a network and the departments with their number of hosts (e.g. Sales 50, HR 20, IT 10). Allocates from largest to smallest, showing the mask, range and spare addresses of each one. |
 | **Practice** | Draws a random IP with a mask; you answer network, broadcast and hosts. The app checks your answers and explains the solution step by step. |
 
-Also included: **7 languages** (selector in the header with flag and country code), **fixed header and footer**, **light/dark mode** (header button; remembers your choice and follows the system on the first visit), a **back-to-top** button on long pages and the developer's contact details in the footer.
+Also included: **8 languages** (selector in the header with flag and country code), **fixed header and footer**, **light/dark mode** (header button; remembers your choice and follows the system on the first visit), a **back-to-top** button on long pages and the developer's contact details in the footer.
 
 Special cases handled: `/31` (point-to-point, RFC 3021), `/32` (single host), `/0`, non-contiguous masks (`255.0.255.0`), IPs with leading zeros, and networks too small for splitting or VLSM. Errors are shown with clear messages in the selected language.
 
@@ -86,7 +86,7 @@ The tests cover IP and mask validation, conversions, subnet calculation (includi
 
 ## Languages
 
-The button next to the dark-mode toggle shows the flag and country code (for example, the US flag / US) and opens the list: **English (US)**, **Português (BR)**, **Español (ES)**, **Français (FR)**, **Deutsch (DE)**, **日本語 (JP)** and **中文 (CN)**.
+The button next to the dark-mode toggle shows the flag and country code (for example, the US flag / US) and opens the list: **English (US)**, **Português (BR)**, **Español (ES)**, **Français (FR)**, **Deutsch (DE)**, **日本語 (JP)**, **中文 (CN)** and **हिन्दी (IN)**.
 
 - Everything is translated: the interface, error messages, address types and the practice-mode step-by-step explanation.
 - On the first visit it uses the browser language (default: Portuguese); afterwards it remembers your choice.
@@ -109,14 +109,14 @@ calculadora-subrede/
 │   │   ├── vlsm.js          # VLSM allocation
 │   │   ├── treino.js        # question draw, checking and explanation
 │   │   └── erros.js         # errors carrying a translatable key
-│   ├── i18n/                # languages (en, pt-BR, es, fr, de, ja, zh) and flags
+│   ├── i18n/                # languages (en, pt-BR, es, fr, de, ja, zh, hi) and flags
 │   ├── interface/           # everything that touches the DOM
 │   └── principal.js         # entry point
 ├── testes/                  # unit tests (Node, no dependencies)
 └── docs/prints/             # screenshots
 ```
 
-Folder and file names are in Portuguese (the project's source language); the user interface is available in all seven languages.
+Folder and file names are in Portuguese (the project's source language); the user interface is available in all eight languages.
 
 **Design decision:** the `js/nucleo/` folder never touches the DOM. The same files therefore run in the browser and in the Node tests, and the interface only calls functions and draws the result. Core errors carry a `chave` (key) and `params`; the default message is in Portuguese and the interface translates it into the selected language.
 

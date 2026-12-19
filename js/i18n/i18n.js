@@ -6,9 +6,10 @@ import fr from './idiomas/fr.js';
 import de from './idiomas/de.js';
 import ja from './idiomas/ja.js';
 import zh from './idiomas/zh.js';
+import hi from './idiomas/hi.js';
 import { formatar } from '../nucleo/erros.js';
 
-/** Ordem do menu: inglês, português (BR), espanhol, francês, alemão, japonês, chinês. */
+/** Ordem do menu: inglês, português (BR), espanhol, francês, alemão, japonês, chinês, hindi. */
 export const IDIOMAS = [
   { codigo: 'en', pais: 'US', nome: 'English', dicionario: en },
   { codigo: 'pt-BR', pais: 'BR', nome: 'Português (BR)', dicionario: ptBR },
@@ -17,6 +18,7 @@ export const IDIOMAS = [
   { codigo: 'de', pais: 'DE', nome: 'Deutsch', dicionario: de },
   { codigo: 'ja', pais: 'JP', nome: '日本語', dicionario: ja },
   { codigo: 'zh', pais: 'CN', nome: '中文', dicionario: zh },
+  { codigo: 'hi', pais: 'IN', nome: 'हिन्दी', dicionario: hi },
 ];
 
 const CHAVE_IDIOMA = 'subrede:idioma';

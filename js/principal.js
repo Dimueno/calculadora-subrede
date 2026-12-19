@@ -10,6 +10,7 @@ import { iniciarTema, iniciarIdioma, iniciarVoltarAoTopo } from './interface/pag
 // O idioma é definido antes de desenhar os resultados, para já nascerem traduzidos.
 definirIdioma(detectarIdioma(), false);
 
+document.documentElement.setAttribute("data-pronto", "1");
 iniciarIdioma();
 iniciarTema();
 iniciarVoltarAoTopo();

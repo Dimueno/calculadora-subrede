@@ -1,6 +1,6 @@
-# IPv4 Subnet Calculator
+[![Português](https://img.shields.io/badge/Leia_em-Português_(BR)-009C3B?style=flat)](README.md)
 
-[🇧🇷 Português](README.md) · 🇺🇸 English
+# IPv4 Subnet Calculator
 
 A web tool for **studying IPv4 addressing** (CCNA foundations): it calculates subnets, shows the binary view, splits networks, builds VLSM plans and has a practice mode with answer checking and step-by-step explanations.
 
@@ -19,7 +19,7 @@ Plain HTML, CSS and JavaScript, **no backend and no dependencies**. It runs stra
 - [Languages](#languages)
 - [Project structure](#project-structure)
 - [Handy CCNA concepts](#handy-ccna-concepts)
-- [Contact](#contact)
+- [Developer contact](#developer-contact)
 
 ## Features
 
@@ -86,7 +86,7 @@ The tests cover IP and mask validation, conversions, subnet calculation (includi
 
 ## Languages
 
-The button next to the dark-mode toggle shows the flag and country code (for example `🇺🇸 / US`) and opens the list: **English (US)**, **Português (BR)**, **Español (ES)**, **Français (FR)**, **Deutsch (DE)**, **日本語 (JP)** and **中文 (CN)**.
+The button next to the dark-mode toggle shows the flag and country code (for example, the US flag / US) and opens the list: **English (US)**, **Português (BR)**, **Español (ES)**, **Français (FR)**, **Deutsch (DE)**, **日本語 (JP)** and **中文 (CN)**.
 
 - Everything is translated: the interface, error messages, address types and the practice-mode step-by-step explanation.
 - On the first visit it uses the browser language (default: Portuguese); afterwards it remembers your choice.
@@ -127,15 +127,17 @@ Folder and file names are in Portuguese (the project's source language); the use
 - **Wildcard** = inverted mask (`0.0.0.63` for `/26`), used in ACLs and OSPF.
 - **VLSM**: always allocate from the largest department to the smallest to keep blocks aligned and non-overlapping.
 
-## Contact
-
-Built by **Fernando Cruz**. Get in touch:
-
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-+55%2031%209%209979--1000-25D366?logo=whatsapp&logoColor=white)](https://wa.me/5531999791000)
-[![E-mail](https://img.shields.io/badge/E--mail-fernandocruzreis%40gmail.com-D14836?logo=gmail&logoColor=white)](mailto:fernandocruzreis@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-nanndocruz-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nanndocruz)
-[![GitHub](https://img.shields.io/badge/GitHub-Dimueno-181717?logo=github&logoColor=white)](https://github.com/Dimueno)
-
 ## License
 
 MIT.
+
+## Developer contact
+
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=flat&logo=whatsapp&logoColor=white)](https://wa.me/5531999791000)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/nanndocruz)
+[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=flat&logo=gmail&logoColor=white)](mailto:fernandocruzreis@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)](https://github.com/Dimueno)
+
+---
+
+© 2026 Fernando Cruz · [GitHub](https://github.com/Dimueno)

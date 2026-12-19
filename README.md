@@ -6,6 +6,8 @@ Ferramenta web para **estudar endereçamento IPv4** (base do CCNA): calcula sub-
 
 HTML, CSS e JavaScript puro, **sem backend e sem dependências**. Roda direto no navegador e publica no GitHub Pages.
 
+🔗 **Demo online:** <https://dimueno.github.io/calculadora-subrede/>
+
 ![Cálculo de sub-rede](docs/prints/calcular.png)
 
 ## Sumário

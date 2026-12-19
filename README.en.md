@@ -6,6 +6,8 @@ A web tool for **studying IPv4 addressing** (CCNA foundations): it calculates su
 
 Plain HTML, CSS and JavaScript, **no backend and no dependencies**. It runs straight in the browser and can be published on GitHub Pages.
 
+🔗 **Live demo:** <https://dimueno.github.io/calculadora-subrede/>
+
 ![Subnet calculation](docs/prints/calcular.png)
 
 ## Table of contents

@@ -9,10 +9,10 @@ import zh from './idiomas/zh.js';
 import hi from './idiomas/hi.js';
 import { formatar } from '../nucleo/erros.js';
 
-/** Ordem do menu: inglês, português (BR), espanhol, francês, alemão, japonês, chinês, hindi. */
+/** Ordem do menu: português (BR), inglês, espanhol, francês, alemão, japonês, chinês, hindi. */
 export const IDIOMAS = [
-  { codigo: 'en', pais: 'US', nome: 'English', dicionario: en },
   { codigo: 'pt-BR', pais: 'BR', nome: 'Português (BR)', dicionario: ptBR },
+  { codigo: 'en', pais: 'US', nome: 'English', dicionario: en },
   { codigo: 'es', pais: 'ES', nome: 'Español', dicionario: es },
   { codigo: 'fr', pais: 'FR', nome: 'Français', dicionario: fr },
   { codigo: 'de', pais: 'DE', nome: 'Deutsch', dicionario: de },

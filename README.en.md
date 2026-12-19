@@ -86,7 +86,7 @@ The tests cover IP and mask validation, conversions, subnet calculation (includi
 
 ## Languages
 
-The button next to the dark-mode toggle shows the flag and country code (for example, the US flag / US) and opens the list: **English (US)**, **Português (BR)**, **Español (ES)**, **Français (FR)**, **Deutsch (DE)**, **日本語 (JP)**, **中文 (CN)** and **हिन्दी (IN)**.
+The button next to the dark-mode toggle shows the flag and country code (for example, the US flag / US) and opens the list: **Português (BR)**, **English (US)**, **Español (ES)**, **Français (FR)**, **Deutsch (DE)**, **日本語 (JP)**, **中文 (CN)** and **हिन्दी (IN)**.
 
 - Everything is translated: the interface, error messages, address types and the practice-mode step-by-step explanation.
 - On the first visit it uses the browser language (default: Portuguese); afterwards it remembers your choice.

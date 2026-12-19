@@ -84,7 +84,7 @@ Os testes cobrem validação de IP e máscara, conversões, cálculo de sub-rede
 
 ## Idiomas
 
-O botão ao lado do modo escuro mostra a bandeira e a sigla do país (por exemplo, bandeira do Brasil / BR) e abre a lista: **English (US)**, **Português (BR)**, **Español (ES)**, **Français (FR)**, **Deutsch (DE)**, **日本語 (JP)**, **中文 (CN)** e **हिन्दी (IN)**.
+O botão ao lado do modo escuro mostra a bandeira e a sigla do país (por exemplo, bandeira do Brasil / BR) e abre a lista: **Português (BR)**, **English (US)**, **Español (ES)**, **Français (FR)**, **Deutsch (DE)**, **日本語 (JP)**, **中文 (CN)** e **हिन्दी (IN)**.
 
 - Tudo é traduzido: interface, mensagens de erro, tipos de endereço e o passo a passo do modo treino.
 - Na primeira visita usa o idioma do navegador (padrão: português); depois lembra a escolha.
